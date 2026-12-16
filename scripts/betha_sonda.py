@@ -80,6 +80,14 @@ with sync_playwright() as p:
             except Exception: corpo = ''
             print(f'   [api] {r.request.method} {r.status} {u[:160]} :: {corpo[:400]!r}')
     page.on('response', resposta)
+    page.on('requestfailed', lambda r: print('   [falhou]', r.url[:150], r.failure))
+    page.on('console', lambda m: m.type in ('error', 'warning') and print('   [console]', m.text[:200]))
+    page.on('framenavigated', lambda f: f == page.main_frame and print('   [nav]', f.url[:160]))
+    page.goto(BASE, wait_until='load')
+    for i in range(6):
+        page.wait_for_timeout(5000)
+        print(f'  diag {i}: url={page.url[:120]} titulo={page.title()!r} corpo={page.locator("body").inner_text()[:300]!r}')
+    page.screenshot(path='/tmp/betha/inicio.png')
     for nome in ['Execução Detalhada de Despesas', 'Contratos', 'Despesas de Diárias e Viagens', 'Compras Diretas']:
         try:
             baixar_dado_aberto(page, nome)

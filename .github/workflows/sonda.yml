@@ -13,3 +13,6 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1
       - run: python -u scripts/betha_sonda.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: sonda, path: /tmp/betha, retention-days: 3 }
