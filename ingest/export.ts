@@ -104,19 +104,24 @@ export function paraDataset(b: Bundle, opts: { origem: 'exemplo' | 'oficial'; ho
       status,
       fonteRecurso: e.fonteRecurso ?? '',
       alertas: alertasPorGasto.get(e.key) ?? [],
-      compraId: l && l.itens.length ? l.key : null,
+      compraId: e.itens?.length ? `e:${e.key}` : l && l.itens.length ? l.key : null,
+      ...(e.entidadeNome ? { entidade: e.entidadeNome } : {}),
     };
   });
+  const empPorKey = new Map(emps.map((e) => [e.key, e]));
 
   // ---- itens das compras ligadas (produto, quantidade, preço) ----
   const compras: Record<string, F.Compra> = {};
   const fotos: Record<string, F.FotoCredito> = {};
   for (const g of gastos) {
     if (!g.compraId || compras[g.compraId]) continue;
-    const l = licPorKey.get(g.compraId)!;
+    // itens publicados no próprio empenho (Betha) ou na licitação ligada (sys523, Sinsoft)
+    const doEmpenho = g.compraId.startsWith('e:') ? empPorKey.get(g.compraId.slice(2)) : undefined;
+    const l = doEmpenho ? undefined : licPorKey.get(g.compraId)!;
+    const lic = doEmpenho?.licitacaoKey ? licPorKey.get(doEmpenho.licitacaoKey) : l;
     compras[g.compraId] = {
-      rotulo: rotulo(l),
-      itens: l.itens.slice(0, 60).map((i) => {
+      rotulo: doEmpenho ? (lic ? `compra deste gasto, pelo ${rotulo(lic)}` : 'compra deste gasto') : rotulo(l!),
+      itens: (doEmpenho?.itens ?? l!.itens).slice(0, 60).map((i) => {
         const foto = fotoDoItem(i.descricao);
         if (foto) fotos[foto] = creditoDaFoto(foto);
         return foto ? [i.descricao, i.quantidade, i.unidade, i.valorUnitario, i.valorTotal, foto] : [i.descricao, i.quantidade, i.unidade, i.valorUnitario, i.valorTotal];

@@ -200,7 +200,8 @@ export function DetalheGasto({ g, alertas, ds, aoVerEmpresa }: { g: Gasto; alert
           )],
           ...(q.secretarias ? [['Secretaria', g.secretaria]] : []),
           ['De onde veio o dinheiro', g.fonteRecurso || 'Não informado'],
-          ['Número do empenho', `${g.numero}/${g.ano}`],
+          ...(g.entidade ? [['Órgão que pagou', g.entidade]] : []),
+          ['Número do empenho', `${g.numero}/${g.ano}${g.entidade ? ` (${g.entidade})` : ''}`],
         ].map(([k, v]) => (
           <div key={k as string} className="flex items-start justify-between gap-4 px-4 py-3">
             <dt className="shrink-0 text-suave">{k}</dt>

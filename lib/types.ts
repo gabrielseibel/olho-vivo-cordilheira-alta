@@ -13,7 +13,8 @@ export type Regra =
   | 'aditivos_valor' | 'preco_unitario' | 'concentracao';
 
 export interface Gasto {
-  id: string;                 // "2026-1234" (ano-número)
+  id: string;                 // "2026-1234" (ano-número); "2026-s1234" no Fundo de Saúde, "2026-c12" na Câmara
+  entidade?: string | null;   // órgão que fez o empenho, quando não é a prefeitura (Fundo Municipal de Saúde, Câmara)
   ano: number;
   numero: number;
   data: string;               // AAAA-MM-DD

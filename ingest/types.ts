@@ -175,6 +175,10 @@ export interface Empenho {
   dataUltimoPagamento: string | null;
   origem: string[];
   raw: { sys523?: Sys523Empenho; tce?: TceEmpenho };
+  /** itens comprados neste empenho, quando a fonte publica por empenho (Betha) */
+  itens?: Item[];
+  /** órgão que empenhou, quando não é a prefeitura (Fundo Municipal de Saúde, Câmara) */
+  entidadeNome?: string | null;
 }
 
 export interface Contrato {

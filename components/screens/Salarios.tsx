@@ -1,6 +1,6 @@
 'use client';
 // Salários dos servidores: folha do mês mais recente do Portal da Transparência, em linguagem simples.
-// Valores brutos e, quando a fonte publica, os descontos legais (previdência e imposto de renda) de cada pessoa.
+// Valores brutos e, quando a fonte publica, os descontos de cada pessoa (em Cordilheira Alta, bruto menos líquido).
 // Estagiários e aprendizes só em totais; aposentados e pensionistas, por nome quando a fonte os lista.
 
 import { useEffect, useMemo, useRef, useState, useDeferredValue } from 'react';
@@ -20,7 +20,7 @@ type Orgao = 'prefeitura' | 'camara';
 const NOME_VINCULO = (v: Vinculo, o: Orgao) => (o === 'camara' && v === 'politico' ? 'Vereadores' : VINCULOS[v].nome);
 const ORDEM: Vinculo[] = ['concursado', 'contratado', 'cc', 'politico', 'outro', 'aposentado'];
 const ATIVO = (s: Servidor) => s.vinculos[0].vinculo !== 'aposentado';
-/** descontos legais da pessoa no mês; null quando a fonte não publica */
+/** descontos da pessoa no mês (bruto menos líquido); null quando a fonte não publica */
 const descontosDe = (s: Servidor) => (s.vinculos.some((v) => v.descontos != null) ? s.vinculos.reduce((t, v) => t + (v.descontos ?? 0), 0) : null);
 const PAGINA = 50;
 
@@ -116,12 +116,12 @@ function DetalheServidor({ s, p, folha, camara, aoFechar }: { s: Servidor | null
           })}
           {descontosDe(s) != null && (
             <section className="mt-5">
-              <h3 className="text-[13px] font-semibold text-suave">Descontos legais no mês</h3>
+              <h3 className="text-[13px] font-semibold text-suave">Descontos no mês</h3>
               <dl className="mt-2 divide-y divide-linha rounded-2xl border border-linha text-[14px]">
                 {([
                   ['Salário bruto', brl(s.total)],
-                  ['Descontos legais', `−${brl(descontosDe(s)!)}`],
-                  ['Depois dos descontos legais', brl(s.total - descontosDe(s)!)],
+                  ['Descontos', `−${brl(descontosDe(s)!)}`],
+                  ['Valor líquido', brl(s.total - descontosDe(s)!)],
                 ] as [string, string][]).map(([k, x], i) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 px-4 py-3">
                     <dt className={i === 2 ? 'font-semibold' : 'text-suave'}>{k}</dt>
@@ -130,7 +130,7 @@ function DetalheServidor({ s, p, folha, camara, aoFechar }: { s: Servidor | null
                 ))}
               </dl>
               <p className="mt-2 px-1 text-[13px] leading-relaxed text-suave">
-                Descontos legais são a previdência e o imposto de renda, como {folha === p ? 'a prefeitura' : 'a Câmara'} publica. Descontos pessoais, como empréstimos, não são publicados, por isso o valor que a pessoa recebe na conta pode ser menor.
+                O portal publica o salário bruto e o líquido. A diferença são os descontos: previdência, imposto de renda e descontos pessoais, como empréstimos consignados ou plano de saúde.
               </p>
             </section>
           )}
@@ -247,7 +247,7 @@ function Folha({ p, folha, orgao, params }: { p: Pessoal; folha: FolhaOrgao; org
         {inativos > 0
           ? <><b className="text-tinta">{int(ativos.length)} {ativos.length === 1 ? 'servidor ativo recebeu' : 'servidores ativos receberam'}</b> <b className="num text-tinta">{porExtenso(totalAtivos)}</b> e <b className="text-tinta">{int(inativos)} {inativos === 1 ? 'aposentado ou pensionista' : 'aposentados e pensionistas'}</b>, <b className="num text-tinta">{porExtenso(total - totalAtivos)}</b>, brutos.</>
           : <><b className="text-tinta">{int(lista.length)} {lista.length === 1 ? 'pessoa recebeu' : 'pessoas receberam'}</b> <b className="num text-tinta">{porExtenso(total)}</b> brutos, antes dos descontos.</>}
-        {comDescontos && <> Os descontos legais (previdência e imposto de renda) somaram <b className="num text-tinta">{porExtenso(totalDescontos)}</b>.</>}
+        {comDescontos && <> Os descontos (previdência, imposto de renda e descontos pessoais) somaram <b className="num text-tinta">{porExtenso(totalDescontos)}</b>.</>}
       </p>
 
       <section aria-labelledby="vinculos">
@@ -350,7 +350,7 @@ function Folha({ p, folha, orgao, params }: { p: Pessoal; folha: FolhaOrgao; org
                         <span className="mt-2 block"><Barra valor={s.total / max} altura={5} /></span>
                         <span className="flex items-end justify-between gap-3">
                           <Selos s={s} />
-                          {descontosDe(s) != null && <span className="num mt-2 shrink-0 text-[12.5px] text-suave">descontos legais {brl(descontosDe(s)!)}</span>}
+                          {descontosDe(s) != null && <span className="num mt-2 shrink-0 text-[12.5px] text-suave">líquido {brl(s.total - descontosDe(s)!)}</span>}
                         </span>
                       </span>
                     </span>
@@ -371,8 +371,8 @@ function Folha({ p, folha, orgao, params }: { p: Pessoal; folha: FolhaOrgao; org
 
       <footer className="space-y-2 px-1 pb-4 text-[13px] leading-relaxed text-suave">
         <p>
-          Salário bruto do mês, como publicado no Portal da Transparência (Relação de Servidores/Remunerações{orgao === 'camara' ? ', no portal da própria Câmara' : ''}), sem os descontos.
-          Pode variar de um mês para outro por horas extras, férias e convocações.{comDescontos ? ' Os descontos legais (previdência e imposto de renda) aparecem em cada pessoa; descontos pessoais, como empréstimos, não são publicados.' : ''}
+          Salário bruto do mês, como publicado no Portal da Transparência (Servidores e Remunerações), sem os descontos.
+          Pode variar de um mês para outro por horas extras, férias e convocações.{comDescontos ? ' O valor líquido de cada pessoa é o que sobra depois da previdência, do imposto de renda e dos descontos pessoais, como empréstimos.' : ''}
         </p>
         {p.nota && orgao !== 'camara' && <p>{p.nota}</p>}
         {(ap.n > 0 || ea.n > 0) && (

@@ -2,7 +2,7 @@
 // Princípio: descrever FATOS objetivos e verificáveis, com números e link para o empenho.
 // Nunca usar "fraude", "desvio", "superfaturamento" ou qualquer juízo de culpa.
 
-import type { Alerta, Contrato, Empenho, Fornecedor, Licitacao } from './types';
+import type { Alerta, Contrato, Empenho, Fornecedor, Item, Licitacao } from './types';
 import { ITENS_COMPARAVEIS } from './categorize';
 import { NOMES_CATEGORIA } from './categorize';
 import { REGRAS, limitesDoAno } from './config';
@@ -113,17 +113,22 @@ export function detectarAlertas(e: Entrada): Alerta[] {
       const limite = ehEngenharia(lista[0].descricao) ? limites.obras : limites.compras;
       let melhor: Empenho[] | null = null;
       let melhorSoma = 0;
+      // empenhos do mesmo processo de dispensa são uma compra só (entregas parceladas)
+      const processo = (y: Empenho) => y.licitacaoKey ?? y.key;
       for (let i = 0; i < lista.length; i++) {
         const janela = lista.filter((y, j) => j >= i && dias(dataRegra(lista[i])!, dataRegra(y)!) <= janelaDias);
         const soma = janela.reduce((s, y) => s + y.valorEmpenhado, 0);
-        const todosAbaixo = janela.every((y) => y.valorEmpenhado < limite);
-        if (janela.length >= minCompras && soma > limite && todosAbaixo && soma > melhorSoma) {
+        const porProcesso = new Map<string, number>();
+        for (const y of janela) porProcesso.set(processo(y), (porProcesso.get(processo(y)) ?? 0) + y.valorEmpenhado);
+        const todosAbaixo = [...porProcesso.values()].every((v) => v < limite);
+        if (porProcesso.size >= minCompras && soma > limite && todosAbaixo && soma > melhorSoma) {
           melhor = janela;
           melhorSoma = soma;
         }
       }
       if (!melhor) continue;
       const periodo = dias(dataRegra(melhor[0])!, dataRegra(melhor[melhor.length - 1])!);
+      const nProc = new Set(melhor.map(processo)).size;
       out.push({
         chave: `compras_seguidas:${e.ano}:${k}`,
         regra: 'compras_seguidas',
@@ -131,7 +136,7 @@ export function detectarAlertas(e: Entrada): Alerta[] {
         ano: e.ano,
         titulo: 'Várias compras seguidas',
         resumo:
-          `${melhor.length} compras sem licitação de ${nome(melhor[0].cpfCnpj)} em ${periodo} dias somam ${brl(melhorSoma)}, ` +
+          `${nProc} compras sem licitação de ${nome(melhor[0].cpfCnpj)} em ${periodo} dias somam ${brl(melhorSoma)}, ` +
           `acima do limite de ${brl(limite)} para uma única dispensa. Cada compra, sozinha, ficou abaixo do limite.`,
         explicacao:
           'Dividir uma mesma necessidade em compras menores para ficar abaixo do limite da dispensa é proibido (fracionamento, Lei 14.133, art. 75, § 1º). ' +
@@ -190,21 +195,28 @@ export function detectarAlertas(e: Entrada): Alerta[] {
     const p = (100 * acrescimo) / c.valorInicial;
     const ehReforma = /reforma/i.test(c.objeto);
     const limite = ehReforma ? REGRAS.aditivos.limiteReformaPct : REGRAS.aditivos.limitePct;
-    if (p <= limite && deValor.length < 2) continue;
+    // fonte que publica só o valor total alterado (Betha): não se sabe quantos aditivos foram, e a prorrogação
+    // do prazo traz valor novo para o período a mais, que não entra no limite de acréscimo
+    const soTotal = deValor.some((a) => /^valor alterado/.test(a.justificativa ?? ''));
+    const comPrazo = soTotal && deValor.some((a) => a.tipo === 'valor_prazo');
+    if (p <= limite && (deValor.length < 2 || soTotal)) continue;
     const ultima = deValor.map((a) => a.data).sort().pop()!;
     out.push({
       chave: `aditivos_valor:${c.key}`,
       regra: 'aditivos_valor',
-      severidade: p > limite ? 'atencao' : 'info',
+      severidade: p > limite && !comPrazo ? 'atencao' : 'info',
       ano: e.ano,
       titulo: 'Aditivo de valor',
-      resumo:
-        `O contrato ${c.numero} (${nome(c.cpfCnpj)}) recebeu ${deValor.length} aditivo${deValor.length > 1 ? 's' : ''} de valor: ` +
-        `+${brl(acrescimo)}, ${pct(p)} sobre o valor inicial de ${brl(c.valorInicial)}.` +
-        (p > limite ? ` O limite geral da lei é ${limite}%.` : ''),
+      resumo: soTotal
+        ? `O contrato ${c.numero} (${nome(c.cpfCnpj)}) teve o valor aumentado em ${brl(acrescimo)}, ${pct(p)} sobre o valor inicial de ${brl(c.valorInicial)}` +
+          (comPrazo ? ', junto com a prorrogação do prazo.' : '.') + (p > limite && !comPrazo ? ` O limite geral da lei para acréscimos é ${limite}%.` : '')
+        : `O contrato ${c.numero} (${nome(c.cpfCnpj)}) recebeu ${deValor.length} aditivo${deValor.length > 1 ? 's' : ''} de valor: ` +
+          `+${brl(acrescimo)}, ${pct(p)} sobre o valor inicial de ${brl(c.valorInicial)}.` +
+          (p > limite ? ` O limite geral da lei é ${limite}%.` : ''),
       explicacao:
         `Aditivos são permitidos para ajustar quantidades e projeto. A Lei 14.133 (art. 125) limita os acréscimos a ${REGRAS.aditivos.limitePct}% do valor inicial ` +
-        `(${REGRAS.aditivos.limiteReformaPct}% em reforma de edifício ou equipamento). Valores acima disso precisam de justificativa e podem ser questionados pelo TCE.`,
+        `(${REGRAS.aditivos.limiteReformaPct}% em reforma de edifício ou equipamento). Valores acima disso precisam de justificativa e podem ser questionados pelo TCE.` +
+        (soTotal ? ' Reajuste de preço e renovação do contrato por mais tempo não entram nesse limite; o portal mostra só o valor total alterado, sem separar cada aditivo.' : ''),
       valorReferencia: acrescimo,
       cpfCnpj: c.cpfCnpj,
       empenhoKeys: c.licitacaoKey ? doAno.filter((x) => x.licitacaoKey === c.licitacaoKey && x.cpfCnpj === c.cpfCnpj).map((x) => x.key) : [],
@@ -219,34 +231,43 @@ export function detectarAlertas(e: Entrada): Alerta[] {
   {
     const { acimaPct, minCompras } = REGRAS.precoUnitario;
     for (const item of ITENS_COMPARAVEIS) {
-      const compras = e.licitacoes
-        .flatMap((l) => l.itens.filter((i) => i.itemNormalizado === item.chave && (i.valorUnitario ?? 0) > 0).map((i) => ({ l, i })));
+      const ok = (i: Item) => i.itemNormalizado === item.chave && (i.valorUnitario ?? 0) > 0;
+      const compras = [
+        ...e.licitacoes.flatMap((l) => l.itens.filter(ok).map((i) => ({
+          key: l.key, ano: l.ano, rot: `na compra ${rotuloLicitacao(l)}`, emp: doAno.filter((x) => x.licitacaoKey === l.key), i,
+          licitacaoKey: l.key as string | null, data: l.homologacao ?? l.abertura ?? `${e.ano}-01-01`,
+        }))),
+        // itens publicados no próprio empenho (Betha)
+        ...e.empenhos.flatMap((x) => (x.itens ?? []).filter(ok).map((i) => ({
+          key: `e:${x.key}`, ano: x.ano, rot: `no gasto nº ${x.numero}/${x.ano}`, emp: [x], i,
+          licitacaoKey: x.licitacaoKey, data: x.dataEmpenho ?? `${e.ano}-01-01`,
+        }))),
+      ];
       if (compras.length < minCompras) continue;
       const valores = compras.map((c) => c.i.valorUnitario!).sort((a, b) => a - b);
       const med = mediana(valores);
-      for (const { l, i } of compras) {
-        if (l.ano !== e.ano) continue;
+      for (const { key, ano, rot, emp, i, licitacaoKey, data } of compras) {
+        if (ano !== e.ano) continue;
         const acima = (100 * (i.valorUnitario! - med)) / med;
         if (acima < acimaPct) continue;
-        const emp = doAno.filter((x) => x.licitacaoKey === l.key);
         out.push({
-          chave: `preco_unitario:${l.key}:${item.chave}`,
+          chave: `preco_unitario:${key}:${item.chave}`,
           regra: 'preco_unitario',
           severidade: 'info',
           ano: e.ano,
           titulo: 'Preço por unidade acima do usual',
           resumo:
-            `${item.nome} a ${brl(i.valorUnitario!)} por ${item.unidade} na compra ${rotuloLicitacao(l)}, ` +
+            `${item.nome} a ${brl(i.valorUnitario!)} por ${item.unidade} ${rot}, ` +
             `${pct(acima)} acima da mediana das compras do município (${brl(med)}).`,
           explicacao:
             'Preços mudam com o mercado, o volume e a urgência da compra. Compare com o preço praticado na cidade na mesma época antes de tirar conclusões.',
           valorReferencia: i.valorUnitario!,
           cpfCnpj: emp[0]?.cpfCnpj ?? null,
           empenhoKeys: emp.map((x) => x.key),
-          licitacaoKey: l.key,
+          licitacaoKey,
           contratoKey: null,
           evidencias: { item: item.chave, mediana: med, compras: compras.length, acimaPct: acima },
-          data: l.homologacao ?? l.abertura ?? `${e.ano}-01-01`,
+          data,
         });
       }
     }

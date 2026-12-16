@@ -169,9 +169,17 @@ with sync_playwright() as p:
     # Link compartilhado de um gasto com itens e foto (só quando a fonte traz os itens das compras)
     _compras = json.load(open(f'public/dados/{_ANOS["padrao"]}/compras.json')).get('compras') or {}
     if _compras:
-        pg.goto(URL + '/gastos/?e=2026-8194', wait_until='networkidle')
+        # um gasto qualquer com itens, tirado dos próprios dados (o id leva a letra do órgão: s = Fundo de Saúde, c = Câmara)
+        _ext = json.load(open(f'public/dados/{_ANOS["padrao"]}/extrato.json'))['gastosC']
+        _ch = _ext['chaves']
+        _lin = next(l for l in _ext['linhas'] if _ext['dic']['compraId'][l[_ch.index('compraId')]])
+        _ent = _ext['dic'].get('entidade', [None])[_lin[_ch.index('entidade')]] if 'entidade' in _ch else None
+        _pre = {'Fundo Municipal de Saúde': 's', 'Câmara de Vereadores': 'c'}.get(_ent, '')
+        _cid = _ext['dic']['compraId'][_lin[_ch.index('compraId')]]
+        pg.goto(URL + f'/gastos/?e={_ANOS["padrao"]}-{_pre}{_lin[_ch.index("numero")]}', wait_until='networkidle')
         expect(dialogo.get_by_text('Itens comprados')).to_be_visible(timeout=10000)
-        expect(dialogo.get_by_text('1.000 unidades × R$ 10,40')).to_be_visible()
+        _item = _compras[_cid]['itens'][0][0]
+        expect(dialogo.get_by_text(_item[:25]).first).to_be_visible()
         foto = dialogo.locator('img[alt^="Imagem ilustrativa"]').first
         if foto.count():
             foto.scroll_into_view_if_needed()

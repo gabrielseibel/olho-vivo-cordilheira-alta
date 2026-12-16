@@ -7,6 +7,9 @@ export const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '
 
 export function formatarDocumento(doc: string | null, tipo: 'PJ' | 'PF' | 'ORGAO' | 'FOLHA'): string | null {
   if (!doc || tipo === 'FOLHA') return null;
+  // raiz do CNPJ (portais que mascaram o resto, como a Betha): "R58898106" → "58.898.106/****-**"
+  const r = /^R(\d{8})$/.exec(doc);
+  if (r) return `${r[1].slice(0, 2)}.${r[1].slice(2, 5)}.${r[1].slice(5)}/****-**`;
   const d = onlyDigits(doc);
   if (d.length === 14) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)}`;
   if (d.length === 11) return `***.${d.slice(3, 6)}.${d.slice(6, 9)}-**`; // LGPD: nunca CPF completo

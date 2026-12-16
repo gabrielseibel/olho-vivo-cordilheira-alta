@@ -126,7 +126,7 @@ export async function baixarPdfDoGasto({ g, ds, alertas, compra, link }: Opcoes)
 
   // ---- dados do empenho
   titulo('Dados do empenho');
-  linha('Número do empenho', `${g.numero}/${g.ano}`);
+  linha('Número do empenho', `${g.numero}/${g.ano}${g.entidade ? ` (${g.entidade})` : ''}`);
   linha('Data', aprox ? `Por volta de ${mesAno(g.data)} (estimada pela numeração dos empenhos)` : dataCurta(g.data));
   if (q.pagamentos) {
     linha('Situação', `${STATUS[g.status].longo}`);

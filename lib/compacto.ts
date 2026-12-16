@@ -4,9 +4,15 @@
 import type { Gasto } from './types';
 
 const CHAVES = ['numero', 'data', 'quemRecebeu', 'documento', 'fornecedorId', 'tipoCredor', 'descricao', 'secretaria', 'categoria',
-  'modalidade', 'semLicitacao', 'licitacao', 'reservado', 'entregue', 'transferido', 'status', 'fonteRecurso', 'alertas', 'compraId'] as const;
+  'modalidade', 'semLicitacao', 'licitacao', 'reservado', 'entregue', 'transferido', 'status', 'fonteRecurso', 'alertas', 'compraId', 'entidade'] as const;
 const DICIONARIO = new Set<string>(['data', 'quemRecebeu', 'documento', 'tipoCredor', 'secretaria', 'categoria', 'modalidade',
-  'licitacao', 'status', 'fonteRecurso', 'compraId']);
+  'licitacao', 'status', 'fonteRecurso', 'compraId', 'entidade']);
+
+/** Órgãos que publicam no mesmo portal da prefeitura, com numeração própria de empenhos. */
+export const ENTIDADES = { s: 'Fundo Municipal de Saúde', c: 'Câmara de Vereadores' } as const;
+const PREFIXO = new Map<string, string>(Object.entries(ENTIDADES).map(([k, v]) => [v, k]));
+/** Identificador do gasto: "2026-1234"; com a letra do órgão quando não é a prefeitura ("2026-s1234"). */
+export const idGasto = (ano: number, numero: number, entidade?: string | null) => `${ano}-${(entidade && PREFIXO.get(entidade)) ?? ''}${numero}`;
 
 export interface GastosCompactos { ano: number; chaves: string[]; dic: Record<string, unknown[]>; linhas: unknown[][] }
 
@@ -36,7 +42,8 @@ export function descompactar(c: GastosCompactos): Gasto[] {
       g[k] = DICIONARIO.has(k) ? c.dic[k][v as number] : k === 'semLicitacao' ? v === 1 : k === 'alertas' ? (v || []) : v;
     });
     g.ano = c.ano;
-    g.id = `${c.ano}-${g.numero}`;
+    if (g.entidade == null) delete g.entidade;
+    g.id = idGasto(c.ano, g.numero as number, g.entidade as string | undefined);
     return g as unknown as Gasto;
   });
 }
