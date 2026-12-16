@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+preview-dist
+ingest/.cache
+.env
+*.tsbuildinfo
+next-env.d.ts
+__pycache__
+
+# PDFs da folha: baixados a cada coleta; só a leitura (folha/<mm>.json) fica no repositório
+ingest/cache/sinsoft/*/pessoal/
+ingest/cache/sinsoft/*/camara/pessoal/
