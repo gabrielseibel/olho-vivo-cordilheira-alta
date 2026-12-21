@@ -9,7 +9,7 @@ on:
     branches: [main]
     paths-ignore: [public/dados/**, README.md]
   schedule:
-    # uma vez por semana: continua a consulta dos CNPJs que faltaram (cada rodada tem tempo máximo)
+    # uma vez por semana: receitas novas no Tesouro e os CNPJs que faltaram (cada rodada tem tempo máximo)
     - cron: '23 10 * * 2'
   workflow_dispatch:
 
@@ -34,6 +34,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      - name: Receitas (Tesouro Nacional, Siconfi)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python3 -u scripts/receitas_siconfi.py --anos 2024 2025 2026
 
       - name: Montar os dados do site
         run: |

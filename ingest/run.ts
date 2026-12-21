@@ -8,6 +8,7 @@ import { enriquecerCnpjs } from './sources/cnpj';
 import { DIR_BETHA, cnpjMatriz, lerMeta, montarBundleBetha, raizesDoAno } from './sources/betha';
 import { gravarArquivos, idsDosFornecedores, mesesComGastos, paraDataset } from './export';
 import { lerPessoalBetha } from './pessoal-betha';
+import { lerReceitas } from './receitas';
 import { existsSync, readdirSync, rmSync } from 'node:fs';
 import { gravarAnos } from './anos';
 
@@ -46,6 +47,8 @@ async function main() {
   ds.geradoEm = geradoEm;
   ds.dadosAte = meta.ate?.[String(ano)] ?? null;
   ds.pessoal = lerPessoalBetha(ano, undefined, undefined, hojeIso, geradoEm);
+  ds.receitas = lerReceitas(ano);
+  console.log(ds.receitas ? `    receitas: ${ds.receitas.meses.length} meses, R$ ${ds.receitas.total.toLocaleString('pt-BR')}` : '    receitas: sem dados');
   console.log(ds.pessoal ? `    servidores: ${ds.pessoal.servidores.length} pessoas (folha ${ds.pessoal.referencia})` : '    servidores: sem dados');
   if (ds.gastos.length < 100) {
     console.error(`✖ Só ${ds.gastos.length} gastos com data. ${saida} mantido como estava.`);
@@ -63,6 +66,7 @@ async function main() {
     dm.geradoEm = geradoEm;
     dm.dadosAte = m === meses.at(-1) ? ds.dadosAte : null;
     dm.pessoal = lerPessoalBetha(ano, m, undefined, hojeIso, geradoEm);
+    dm.receitas = lerReceitas(ano, m);
     gravarArquivos(dm, `${saida}/${String(m).padStart(2, '0')}`);
   }
   console.log(`    meses: ${meses.length} (${meses.map((m) => String(m).padStart(2, '0')).join(' ')})`);
