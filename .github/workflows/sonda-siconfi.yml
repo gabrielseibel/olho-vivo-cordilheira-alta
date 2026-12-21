@@ -1,0 +1,12 @@
+name: Sonda (Siconfi)
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/sonda_siconfi.py, .github/workflows/sonda-siconfi.yml]
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u scripts/sonda_siconfi.py
