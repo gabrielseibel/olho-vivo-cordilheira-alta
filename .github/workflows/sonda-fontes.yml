@@ -5,7 +5,7 @@ on:
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -13,7 +13,7 @@ jobs:
           for c in "Gaurama:RS:gaurama" "Nonoai:RS:nonoai" "Cordilheira Alta:SC:cordilheira"; do
             IFS=: read n u d <<< "$c"; echo "== $n"
             python3 -u scripts/emendas_cgu.py --zip /tmp/emendas.zip --municipio "$n" --uf $u --saida saida/$d/emendas/emendas.json
-            python3 -u scripts/siope_fnde.py --municipio "$n" --uf $u --saida saida/$d/siope --anos 2024 2025 2026 || true
-            python3 -u scripts/camara_votacoes.py --emendas saida/$d/emendas/emendas.json --saida saida/$d/camara --anos 2025 2026 || true
+            timeout 600 python3 -u scripts/siope_fnde.py --municipio "$n" --uf $u --saida saida/$d/siope --anos 2024 2025 2026 || true
+            timeout 900 python3 -u scripts/camara_votacoes.py --emendas saida/$d/emendas/emendas.json --saida saida/$d/camara --anos 2025 2026 || true
           done
           tar czf - saida | base64 -w0 > b64.txt && echo "INICIO$(cat b64.txt)FIM"

@@ -23,12 +23,12 @@ def indicadores(ano, periodo, uf, nome):
     filtro = urllib.parse.quote(f"NOM_MUNI eq '{nome}'")
     u = (f"{API}/Indicadores_Siope(Ano_Consulta=@Ano_Consulta,Num_Peri=@Num_Peri,Sig_UF=@Sig_UF)"
          f"?@Ano_Consulta={ano}&@Num_Peri={periodo}&@Sig_UF='{uf}'&$filter={filtro}&$format=json")
-    for t in range(4):
+    for t in range(2):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'Accept': 'application/json'}), timeout=180) as r:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'Accept': 'application/json'}), timeout=60) as r:
                 return [x for x in json.load(r).get('value', []) if x.get('TIPO', 'Municipal') == 'Municipal']
         except Exception as e:
-            if t == 3:
+            if t == 1:
                 raise
             print(f'   {ano}/{periodo}: {e}; tentando de novo', flush=True)
             time.sleep(5 * (t + 1))
@@ -47,7 +47,8 @@ def main():
     for ano in a.anos:
         achado = None
         try:
-            for per in range(6, 0, -1):
+            # ano fechado: só o período 6; ano corrente: do mais recente para trás
+            for per in ([6] if ano < date.today().year else range(6, 0, -1)):
                 v = indicadores(ano, per, uf, nome)
                 if v:
                     achado = (per, v)
