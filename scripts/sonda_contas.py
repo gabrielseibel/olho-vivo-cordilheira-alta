@@ -5,36 +5,36 @@ def todos(path, **q):
     out, off = [], 0
     while True:
         u = f'{B}/{path}?{urllib.parse.urlencode({**q, "offset": off})}'
-        with urllib.request.urlopen(u, timeout=120) as r: d = json.load(r)
+        try:
+            with urllib.request.urlopen(u, timeout=120) as r: d = json.load(r)
+        except Exception as e:
+            print('   erro', path, q, e); return out
         out += d.get('items', [])
         if not d.get('hasMore'): return out
         off += d.get('limit', 5000)
+def dump(it, filtro=None, n=80):
+    for x in it[:2000]:
+        if filtro and not filtro(x): continue
+        print(f'    {x.get("anexo")} | {x.get("cod_conta")} | {(x.get("conta") or "")[:95]} | {(x.get("coluna") or "")[:55]} | {x.get("valor")}')
+        n -= 1
+        if n <= 0: break
 for nome, ibge in [('Gaurama', 4308706), ('Nonoai', 4312708), ('Cordilheira', 4204350)]:
     print('=========', nome, flush=True)
-    for ano in (2025, 2026):
-        ent = todos('extrato_entregas', id_ente=ibge, an_referencia=ano)
-        c = collections.Counter((x.get('entregavel'), x.get('periodicidade')) for x in ent)
-        print(f' entregas {ano}:', dict(c))
-        print('   ex:', [ {k: x[k] for k in x if k in ('entregavel','periodo','data_status','status_relatorio','forma_envio','tipo_relatorio')} for x in ent if 'MSC' not in (x.get('entregavel') or '')][:6])
-    it = todos('rreo', an_exercicio=2025, nr_periodo=6, co_tipo_demonstrativo='RREO', id_ente=ibge)
-    print(' rreo 2025/6 sem filtro de anexo:', len(it), sorted(collections.Counter(x['anexo'] for x in it).items()))
-    it = todos('rreo', an_exercicio=2026, nr_periodo=5, co_tipo_demonstrativo='RREO', id_ente=ibge)
-    print(' rreo 2026/5:', len(it), sorted(collections.Counter(x['anexo'] for x in it).items()))
-    for per in [('Q', 3), ('S', 2), ('Q', 2)]:
-        for ano in (2025, 2026):
-            it = todos('rgf', an_exercicio=ano, in_periodicidade=per[0], nr_periodo=per[1], co_tipo_demonstrativo='RGF', co_poder='E', id_ente=ibge)
-            if it: print(f' rgf {ano} {per}:', len(it), sorted(collections.Counter(x['anexo'] for x in it).items()))
-    # MSC despesa: contas 622 (execução da despesa) em outubro de 2025
-    it = todos('msc_orcamentaria', id_ente=ibge, an_referencia=2025, me_referencia=12, co_tipo_matriz='MSCC', classe_conta=6, id_tv='ending_balance')
-    desp = [x for x in it if str(x.get('conta_contabil','')).startswith('6221304')]
-    print(' msc dez/2025 linhas', len(it), 'contas 6221304 (pago?)', len(desp))
-    if desp: print('   campos', {k: desp[0][k] for k in desp[0]})
-    cont = collections.Counter(str(x.get('conta_contabil'))[:7] for x in it)
-    print('   contas', sorted(cont.items())[:40])
-    soma = collections.defaultdict(float)
-    for x in it:
-        cc = str(x.get('conta_contabil'))
-        if cc.startswith('62213'):
-            v = x['valor'] * (1 if x.get('natureza_conta') == 'C' else -1)
-            soma[(cc[:9], x.get('funcao'), str(x.get('natureza_despesa'))[:2])] += v
-    for k, v in sorted(soma.items(), key=lambda kv: -abs(kv[1]))[:30]: print('   ', k, round(v))
+    for tipo in ['RREO Simplificado', 'RREO']:
+        it = todos('rreo', an_exercicio=2025, nr_periodo=6, co_tipo_demonstrativo=tipo, id_ente=ibge)
+        print(f' {tipo} 2025/6:', len(it), sorted(collections.Counter(x['anexo'] for x in it).items()))
+        if it and tipo == 'RREO Simplificado' or (tipo == 'RREO' and nome == 'Cordilheira'):
+            dump(it, lambda x: x['anexo'] in ('RREO-Anexo 14', 'RREO Simplificado-Anexo 14') or 'Simplificado' in x['anexo'] or x['anexo'] == 'RREO-Anexo 14', 120)
+    for tipo in ['RGF Simplificado', 'RGF']:
+        for per in [('S', 2), ('Q', 3)]:
+            it = todos('rgf', an_exercicio=2025, in_periodicidade=per[0], nr_periodo=per[1], co_tipo_demonstrativo=tipo, co_poder='E', id_ente=ibge)
+            if it:
+                print(f' {tipo} 2025 {per}:', len(it), sorted(collections.Counter(x['anexo'] for x in it).items()))
+                dump(it, lambda x: 'PESSOAL' in (x.get('conta') or '').upper() or 'LÍQUIDA' in (x.get('conta') or '').upper(), 25)
+    it = todos('dca', an_exercicio=2025, no_anexo='DCA-Anexo I-E', id_ente=ibge)
+    print(' DCA I-E 2025:', len(it), sorted(collections.Counter(x.get('coluna') for x in it).items())[:12])
+    fun = [x for x in it if x.get('coluna') == 'Despesas Empenhadas' and len((x.get('cod_conta') or '')) <= 4 or ((x.get('conta') or '')[:2].isdigit() and ' - ' in (x.get('conta') or '')[:6] and x.get('coluna') == 'Despesas Empenhadas')]
+    for x in it[:400]:
+        c = x.get('conta') or ''
+        if x.get('coluna') == 'Despesas Empenhadas' and c[:2].isdigit() and c[2:5] == ' - ':
+            print(f'    {x.get("cod_conta")} | {c[:70]} | {x.get("valor")}')
