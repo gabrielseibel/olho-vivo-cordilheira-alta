@@ -1,11 +1,17 @@
 name: Sonda (fontes)
 on:
   push:
-    paths: [scripts/sonda_fontes.py, .github/workflows/sonda-fontes.yml]
+    paths: [scripts/sonda_fontes.py, scripts/emendas_cgu.py, .github/workflows/sonda-fontes.yml]
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: python3 -u scripts/sonda_fontes.py
+      - run: |
+          curl -sSL --retry 3 -A 'olho-vivo (projeto civico)' -o /tmp/emendas.zip https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares/UNICO
+          for c in "Gaurama:RS:gaurama" "Nonoai:RS:nonoai" "Cordilheira Alta:SC:cordilheira"; do
+            IFS=: read n u d <<< "$c"; python3 -u scripts/emendas_cgu.py --zip /tmp/emendas.zip --municipio "$n" --uf $u --saida saida/$d/emendas.json
+          done
+          tar czf - saida | base64 -w0 > b64.txt && echo "INICIO$(cat b64.txt)FIM"
