@@ -22,7 +22,7 @@ from pathlib import Path
 
 API = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt'
 DIR = Path('ingest/cache/contas')
-VERSAO = 1
+VERSAO = 2
 
 
 def ibge_do_config():
@@ -71,7 +71,9 @@ def baixar_rreo(ibge, ano):
             a01 = consultar('rreo', an_exercicio=ano, nr_periodo=bim, co_tipo_demonstrativo=tipo, no_anexo='RREO-Anexo 01', id_ente=ibge)
             a02 = consultar('rreo', an_exercicio=ano, nr_periodo=bim, co_tipo_demonstrativo=tipo, no_anexo='RREO-Anexo 02', id_ente=ibge)
             linhas = [linha(x) for x in a14]
-            linhas += [linha(x) for x in a01 if ate_o_bimestre(x.get('coluna') or '') and 'Intra' not in (x.get('cod_conta') or '')]
+            # despesas até o bimestre e receitas realizadas até o bimestre (com as intraorçamentárias, para poder tirá-las)
+            linhas += [linha(x) for x in a01 if ate_o_bimestre(x.get('coluna') or '')
+                       or ((x.get('coluna') or '').startswith('Até o Bimestre') and 'Receita' in (x.get('cod_conta') or ''))]
             linhas += [linha(x) for x in a02 if x.get('cod_conta') == 'RREO2TotalDespesas' and ate_o_bimestre(x.get('coluna') or '')]
             return {'tipo': tipo, 'bimestre': bim, 'linhas': linhas}
         # o tipo certo é o que tem algum bimestre; se nenhum tem, tenta o outro
