@@ -12,5 +12,4 @@ jobs:
           for c in 4308706:gaurama 4312708:nonoai 4204350:cordilheira; do
             echo "== ${c#*:}"; python3 -u scripts/contas_siconfi.py --ibge ${c%%:*} --dir saida/${c#*:} --anos 2024 2025 2026
           done
-      - uses: actions/upload-artifact@v4
-        with: { name: contas, path: saida }
+      - run: tar czf - saida | base64 -w0 > b64.txt && echo "INICIO$(cat b64.txt)FIM"
