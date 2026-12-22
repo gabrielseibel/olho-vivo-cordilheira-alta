@@ -1,0 +1,11 @@
+name: Sonda (contas)
+on:
+  push:
+    paths: [scripts/sonda_contas.py, .github/workflows/sonda-contas.yml]
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u scripts/sonda_contas.py
