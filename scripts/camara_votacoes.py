@@ -38,7 +38,9 @@ def baixar(u, timeout=300):
 
 
 def csv_camara(tipo, ano):
+    t = time.time()
     b = baixar(f'{CAMARA}/arquivos/{tipo}/csv/{tipo}-{ano}.csv')
+    print(f'   {tipo}-{ano}.csv: {len(b) / 1e6:.1f} MB em {time.time() - t:.0f}s', flush=True)
     return csv.DictReader(io.StringIO(b.decode('utf-8-sig')), delimiter=';')
 
 
@@ -81,8 +83,11 @@ def main():
     ap.add_argument('--emendas', default='ingest/cache/emendas/emendas.json')
     ap.add_argument('--saida', default='ingest/cache/camara')
     a = ap.parse_args()
-    em = json.loads(Path(a.emendas).read_text(encoding='utf-8'))
-    autores = sorted({x['autor'] for x in em['recebimentos']})
+    autores = set()
+    for arq in a.emendas.split(','):
+        em = json.loads(Path(arq).read_text(encoding='utf-8'))
+        autores |= {x['autor'] for x in em['recebimentos']}
+    autores = sorted(autores)
     deps, sens = deputados(), senadores()
     ident = {}
     for au in autores:
