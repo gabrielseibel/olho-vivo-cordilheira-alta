@@ -122,10 +122,18 @@ def main():
     for ano in a.anos:
         try:
             plen = {r['id']: r for r in csv_camara('votacoes', ano) if r['siglaOrgao'] == 'PLEN'}
-            objetos = {}
+            # a proposição principal em votação (projeto, PEC, MP); se não houver, o primeiro objeto da votação
+            objetos, outros = {}, {}
             for r in csv_camara('votacoesObjetos', ano):
-                if r['idVotacao'] in plen and r['idVotacao'] not in objetos and r['proposicao_siglaTipo'] in ('PL', 'PLP', 'PEC', 'MPV', 'PDL', 'PLV', 'PRC'):
-                    objetos[r['idVotacao']] = r
+                v = r['idVotacao']
+                if v not in plen:
+                    continue
+                if r['proposicao_siglaTipo'] in ('PL', 'PLP', 'PEC', 'MPV', 'PDL', 'PLV', 'PRC'):
+                    objetos.setdefault(v, r)
+                elif r['proposicao_ementa']:
+                    outros.setdefault(v, r)
+            for v, r in outros.items():
+                objetos.setdefault(v, r)
             nominais = set()
             votos = defaultdict(list)
             for r in csv_camara('votacoesVotos', ano):
