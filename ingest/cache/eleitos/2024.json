@@ -1,0 +1,153 @@
+{
+ "ano": 2024,
+ "municipio": "Cordilheira Alta",
+ "uf": "SC",
+ "codigoTse": "81043",
+ "fonte": "Tribunal Superior Eleitoral (TSE), Repositório de Dados Eleitorais: candidaturas, votação por município e bens declarados de 2024",
+ "baixadoEm": "2026-12-22",
+ "prefeitos": [
+  {
+   "nome": "Wilson Luiz da Silva",
+   "nomeUrna": "Wilson Luiz da Silva",
+   "partido": "MDB",
+   "numero": "15",
+   "votos": 2236,
+   "eleito": true,
+   "situacao": "Eleito",
+   "bens": 432000.0,
+   "pct": 60.32,
+   "vice": {
+    "nome": "Luiz Carlos Giordan",
+    "nomeUrna": "Luiz Carlos Giordan",
+    "partido": "PT",
+    "bens": 950500.0
+   },
+   "coligacao": "TODOS POR CORDILHEIRA"
+  },
+  {
+   "nome": "Clodoaldo Briancini",
+   "nomeUrna": "Clodo",
+   "partido": "PSD",
+   "numero": "55",
+   "votos": 1471,
+   "eleito": false,
+   "situacao": "Não eleito",
+   "bens": 300000.0,
+   "pct": 39.68,
+   "vice": {
+    "nome": "Lauro Tecchio",
+    "nomeUrna": "Lauro",
+    "partido": "PP",
+    "bens": 97600.0
+   },
+   "coligacao": "CORDILHEIRA ALTA: CIDADE DE OPORTUNIDADES"
+  }
+ ],
+ "vereadores": [
+  {
+   "nome": "Airton Atuatti",
+   "nomeUrna": "Airton Atuatti",
+   "partido": "MDB",
+   "numero": "15123",
+   "votos": 356,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 5367106.6
+  },
+  {
+   "nome": "Nedir Pedruzzi",
+   "nomeUrna": "Pedruzzi Boti",
+   "partido": "PSD",
+   "numero": "55123",
+   "votos": 269,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 35000.0
+  },
+  {
+   "nome": "Idalir Sergio Biolchi",
+   "nomeUrna": "Nico Berlanda",
+   "partido": "MDB",
+   "numero": "15655",
+   "votos": 250,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 450000.0
+  },
+  {
+   "nome": "Edson Pederssetti",
+   "nomeUrna": "Edson Pederssetti",
+   "partido": "MDB",
+   "numero": "15666",
+   "votos": 229,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 360000.0
+  },
+  {
+   "nome": "Alexandro Aires",
+   "nomeUrna": "Alexandro Aires Zai",
+   "partido": "MDB",
+   "numero": "15456",
+   "votos": 227,
+   "eleito": true,
+   "situacao": "Eleito pela média",
+   "bens": 38000.0
+  },
+  {
+   "nome": "Ane Cristine Briancini",
+   "nomeUrna": "Ane Briancini",
+   "partido": "PSD",
+   "numero": "55555",
+   "votos": 217,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 115442.16
+  },
+  {
+   "nome": "Revelino Belleboni",
+   "nomeUrna": "Reve",
+   "partido": "PSD",
+   "numero": "55678",
+   "votos": 193,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 357518.55
+  },
+  {
+   "nome": "Alexandre Bergamin",
+   "nomeUrna": "Alexandre Bergamin",
+   "partido": "PT",
+   "numero": "13789",
+   "votos": 168,
+   "eleito": true,
+   "situacao": "Eleito pelo quociente partidário",
+   "bens": 430000.0
+  },
+  {
+   "nome": "Ademir Tressoldi",
+   "nomeUrna": "Ademir Seco",
+   "partido": "PSD",
+   "numero": "55699",
+   "votos": 156,
+   "eleito": true,
+   "situacao": "Eleito pela média",
+   "bens": 350868.42
+  }
+ ],
+ "vereadoresPorPartido": [
+  [
+   "MDB",
+   4
+  ],
+  [
+   "PSD",
+   4
+  ],
+  [
+   "PT",
+   1
+  ]
+ ],
+ "candidatosVereador": 35
+}
