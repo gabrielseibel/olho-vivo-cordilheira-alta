@@ -12,29 +12,34 @@ def todos(path, **q):
         out += d.get('items', [])
         if not d.get('hasMore'): return out
         off += d.get('limit', 5000)
-def dump(it, filtro=None, n=80):
-    for x in it[:2000]:
-        if filtro and not filtro(x): continue
-        print(f'    {x.get("anexo")} | {x.get("cod_conta")} | {(x.get("conta") or "")[:95]} | {(x.get("coluna") or "")[:55]} | {x.get("valor")}')
-        n -= 1
-        if n <= 0: break
-for nome, ibge in [('Gaurama', 4308706), ('Nonoai', 4312708), ('Cordilheira', 4204350)]:
+def p(x): print(f'    {x.get("cod_conta")} | {(x.get("conta") or "")[:80]} | {(x.get("coluna") or "")[:50]} | {x.get("valor")}')
+TIPOS = {'Gaurama': ('RREO Simplificado', 'RGF Simplificado', 'S'), 'Nonoai': ('RREO Simplificado', 'RGF Simplificado', 'S'), 'Cordilheira': ('RREO', 'RGF', 'Q')}
+for nome, ibge in [('Nonoai', 4312708), ('Gaurama', 4308706), ('Cordilheira', 4204350)]:
+    tr, tg, per = TIPOS[nome]
     print('=========', nome, flush=True)
-    for tipo in ['RREO Simplificado', 'RREO']:
-        it = todos('rreo', an_exercicio=2025, nr_periodo=6, co_tipo_demonstrativo=tipo, id_ente=ibge)
-        print(f' {tipo} 2025/6:', len(it), sorted(collections.Counter(x['anexo'] for x in it).items()))
-        if it and tipo == 'RREO Simplificado' or (tipo == 'RREO' and nome == 'Cordilheira'):
-            dump(it, lambda x: x['anexo'] in ('RREO-Anexo 14', 'RREO Simplificado-Anexo 14') or 'Simplificado' in x['anexo'] or x['anexo'] == 'RREO-Anexo 14', 120)
-    for tipo in ['RGF Simplificado', 'RGF']:
-        for per in [('S', 2), ('Q', 3)]:
-            it = todos('rgf', an_exercicio=2025, in_periodicidade=per[0], nr_periodo=per[1], co_tipo_demonstrativo=tipo, co_poder='E', id_ente=ibge)
-            if it:
-                print(f' {tipo} 2025 {per}:', len(it), sorted(collections.Counter(x['anexo'] for x in it).items()))
-                dump(it, lambda x: 'PESSOAL' in (x.get('conta') or '').upper() or 'LÍQUIDA' in (x.get('conta') or '').upper(), 25)
-    it = todos('dca', an_exercicio=2025, no_anexo='DCA-Anexo I-E', id_ente=ibge)
-    print(' DCA I-E 2025:', len(it), sorted(collections.Counter(x.get('coluna') for x in it).items())[:12])
-    fun = [x for x in it if x.get('coluna') == 'Despesas Empenhadas' and len((x.get('cod_conta') or '')) <= 4 or ((x.get('conta') or '')[:2].isdigit() and ' - ' in (x.get('conta') or '')[:6] and x.get('coluna') == 'Despesas Empenhadas')]
-    for x in it[:400]:
-        c = x.get('conta') or ''
-        if x.get('coluna') == 'Despesas Empenhadas' and c[:2].isdigit() and c[2:5] == ' - ':
-            print(f'    {x.get("cod_conta")} | {c[:70]} | {x.get("valor")}')
+    for ano in (2024, 2026):
+        for nr in range(6, 0, -1):
+            it = todos('rreo', an_exercicio=ano, nr_periodo=nr, co_tipo_demonstrativo=tr, no_anexo='RREO-Anexo 14', id_ente=ibge)
+            if it: print(f' rreo {ano}: último bimestre {nr}'); break
+        for nr in range(3, 0, -1):
+            it = todos('rgf', an_exercicio=ano, in_periodicidade=per, nr_periodo=nr, co_tipo_demonstrativo=tg, no_anexo='RGF-Anexo 01', co_poder='E', id_ente=ibge)
+            if it: print(f' rgf {ano}: último período {per}{nr}'); break
+    it = todos('rreo', an_exercicio=2025, nr_periodo=6, co_tipo_demonstrativo=tr, no_anexo='RREO-Anexo 14', id_ente=ibge)
+    print(' anexo 14 (MDE/saúde/pessoal):')
+    for x in it:
+        if any(k in x['cod_conta'] for k in ('Minimo', 'Saude', 'FUNDEB', 'Pessoal', 'Ensino')): p(x)
+    it = todos('rgf', an_exercicio=2025, in_periodicidade=per, nr_periodo=2 if per == 'S' else 3, co_tipo_demonstrativo=tg, no_anexo='RGF-Anexo 01', co_poder='E', id_ente=ibge)
+    print(' rgf anexo 01 (sem colunas mensais):')
+    for x in it:
+        if '<MR' not in (x.get('coluna') or '') and 'Ativo' not in x['cod_conta'] and 'Inativo' not in x['cod_conta']: p(x)
+    if nome != 'Nonoai': continue
+    it = todos('rreo', an_exercicio=2025, nr_periodo=6, co_tipo_demonstrativo=tr, no_anexo='RREO-Anexo 01', id_ente=ibge)
+    print(' anexo 01 despesas (até o bimestre):')
+    for x in it:
+        if 'Despesa' in x['cod_conta'] or 'Investimento' in x['cod_conta'] or 'Inversoes' in x['cod_conta'] or 'Amortizacao' in x['cod_conta']:
+            if 'ATÉ O BIMESTRE' in (x.get('coluna') or '') and ('EMPENHADAS' in x['coluna'] or 'LIQUIDADAS' in x['coluna']): p(x)
+    it = todos('rreo', an_exercicio=2025, nr_periodo=6, co_tipo_demonstrativo=tr, no_anexo='RREO-Anexo 02', id_ente=ibge)
+    print(' anexo 02 colunas:', sorted({x['coluna'] for x in it}))
+    print(' anexo 02 contas:', collections.Counter(x['cod_conta'] for x in it).most_common(8))
+    for x in it:
+        if x['coluna'].startswith('DESPESAS EMPENHADAS ATÉ'): p(x)
