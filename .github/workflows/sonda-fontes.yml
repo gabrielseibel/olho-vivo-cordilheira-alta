@@ -1,0 +1,11 @@
+name: Sonda (fontes)
+on:
+  push:
+    paths: [scripts/sonda_fontes.py, .github/workflows/sonda-fontes.yml]
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u scripts/sonda_fontes.py
