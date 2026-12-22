@@ -56,6 +56,15 @@ def texto(s):
     return s[0].upper() + s[1:]
 
 
+def nome_entidade(s):
+    """Nome de órgão ou entidade com iniciais maiúsculas ("Fundo Municipal de Saude de Gaurama"), UF no fim em maiúsculas."""
+    s = re.sub(r'\s+', ' ', (s or '').strip())
+    minus = {'da', 'de', 'do', 'das', 'dos', 'e', 'a', 'o'}
+    p = [w.upper() if len(w) == 2 and w.isalpha() and i == len(s.split()) - 1 else
+         (w.capitalize() if i == 0 or w.lower() not in minus else w.lower()) for i, w in enumerate(s.lower().split())]
+    return ' '.join(p)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--zip')
@@ -90,7 +99,7 @@ def main():
             'autor': r['Nome do Autor da Emenda'].strip(),
             'tipo': r['Tipo de Emenda'].strip(),
             'mes': f'{am[:4]}-{am[4:6]}' if len(am) == 6 else am,
-            'favorecido': 'Pessoa física' if pf else texto(r['Favorecido']),
+            'favorecido': 'Pessoa física' if pf else nome_entidade(r['Favorecido']),
             'cnpj': '' if pf else re.sub(r'\D', '', r['Código do Favorecido']),
             'natureza': texto(r['Natureza Jurídica']),
             'valor': valor(r['Valor Recebido']),

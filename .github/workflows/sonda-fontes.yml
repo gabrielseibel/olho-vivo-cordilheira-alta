@@ -1,17 +1,19 @@
 name: Sonda (fontes)
 on:
   push:
-    paths: [scripts/sonda_fontes.py, scripts/emendas_cgu.py, .github/workflows/sonda-fontes.yml]
+    paths: [scripts/emendas_cgu.py, scripts/camara_votacoes.py, scripts/siope_fnde.py, .github/workflows/sonda-fontes.yml]
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u scripts/sonda_fontes.py
       - run: |
           curl -sSL --retry 3 -A 'olho-vivo (projeto civico)' -o /tmp/emendas.zip https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares/UNICO
           for c in "Gaurama:RS:gaurama" "Nonoai:RS:nonoai" "Cordilheira Alta:SC:cordilheira"; do
-            IFS=: read n u d <<< "$c"; python3 -u scripts/emendas_cgu.py --zip /tmp/emendas.zip --municipio "$n" --uf $u --saida saida/$d/emendas.json
+            IFS=: read n u d <<< "$c"; echo "== $n"
+            python3 -u scripts/emendas_cgu.py --zip /tmp/emendas.zip --municipio "$n" --uf $u --saida saida/$d/emendas/emendas.json
+            python3 -u scripts/siope_fnde.py --municipio "$n" --uf $u --saida saida/$d/siope --anos 2024 2025 2026
+            python3 -u scripts/camara_votacoes.py --emendas saida/$d/emendas/emendas.json --saida saida/$d/camara --anos 2025 2026
           done
           tar czf - saida | base64 -w0 > b64.txt && echo "INICIO$(cat b64.txt)FIM"
