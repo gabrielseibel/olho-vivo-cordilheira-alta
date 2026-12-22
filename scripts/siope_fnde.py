@@ -20,13 +20,13 @@ def do_config():
 
 
 def indicadores(ano, periodo, uf, nome):
-    filtro = urllib.parse.quote(f"NOM_MUNI eq '{nome}' and TIPO eq 'Municipal'")
+    filtro = urllib.parse.quote(f"NOM_MUNI eq '{nome}'")
     u = (f"{API}/Indicadores_Siope(Ano_Consulta=@Ano_Consulta,Num_Peri=@Num_Peri,Sig_UF=@Sig_UF)"
          f"?@Ano_Consulta={ano}&@Num_Peri={periodo}&@Sig_UF='{uf}'&$filter={filtro}&$format=json")
     for t in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'Accept': 'application/json'}), timeout=120) as r:
-                return json.load(r).get('value', [])
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'Accept': 'application/json'}), timeout=180) as r:
+                return [x for x in json.load(r).get('value', []) if x.get('TIPO', 'Municipal') == 'Municipal']
         except Exception as e:
             if t == 3:
                 raise
@@ -46,11 +46,15 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for ano in a.anos:
         achado = None
-        for per in range(6, 0, -1):
-            v = indicadores(ano, per, uf, nome)
-            if v:
-                achado = (per, v)
-                break
+        try:
+            for per in range(6, 0, -1):
+                v = indicadores(ano, per, uf, nome)
+                if v:
+                    achado = (per, v)
+                    break
+        except Exception as e:
+            print(f'{ano}: SIOPE não respondeu ({e}); fica o que já foi baixado')
+            continue
         if not achado:
             print(f'{ano}: nada declarado ao SIOPE ainda')
             continue
