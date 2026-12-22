@@ -1,11 +1,16 @@
 name: Sonda (contas)
 on:
   push:
-    paths: [scripts/sonda_contas.py, .github/workflows/sonda-contas.yml]
+    paths: [scripts/contas_siconfi.py, .github/workflows/sonda-contas.yml]
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u scripts/sonda_contas.py
+      - run: |
+          for c in 4308706:gaurama 4312708:nonoai 4204350:cordilheira; do
+            echo "== ${c#*:}"; python3 -u scripts/contas_siconfi.py --ibge ${c%%:*} --dir saida/${c#*:} --anos 2024 2025 2026
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: contas, path: saida }
