@@ -5,23 +5,14 @@ on:
 jobs:
   emendas:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: |
+          curl -sS -o /dev/null -w "camara api %{http_code} %{time_total}s\n" --max-time 60 "https://dadosabertos.camara.leg.br/api/v2/legislaturas?itens=1" || true
           curl -sSL --retry 3 --max-time 600 -A 'olho-vivo (projeto civico)' -o /tmp/emendas.zip https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares/UNICO
           for c in "Gaurama:RS:gaurama" "Nonoai:RS:nonoai" "Cordilheira Alta:SC:cordilheira"; do
             IFS=: read n u d <<< "$c"; python3 -u scripts/emendas_cgu.py --zip /tmp/emendas.zip --municipio "$n" --uf $u --saida saida/$d/emendas/emendas.json
           done
           timeout 1200 python3 -u scripts/camara_votacoes.py --emendas saida/gaurama/emendas/emendas.json,saida/nonoai/emendas/emendas.json,saida/cordilheira/emendas/emendas.json --saida saida/camara --anos 2025 2026 || true
-          tar czf - saida | base64 -w0 > b64.txt && echo "INICIO$(cat b64.txt)FIM"
-  siope:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          for c in "Gaurama:RS:gaurama" "Nonoai:RS:nonoai" "Cordilheira Alta:SC:cordilheira"; do
-            IFS=: read n u d <<< "$c"; timeout 240 python3 -u scripts/siope_fnde.py --municipio "$n" --uf $u --saida saida/$d/siope --anos 2024 2025 2026 || true
-          done
           tar czf - saida | base64 -w0 > b64.txt && echo "INICIO$(cat b64.txt)FIM"

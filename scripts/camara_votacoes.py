@@ -26,15 +26,15 @@ def chave(s):
 
 
 def baixar(u, timeout=300):
-    for t in range(4):
+    for t in range(5):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=timeout) as r:
                 return r.read()
         except Exception as e:
-            if t == 3:
+            if t == 4:
                 raise
             print(f'   {u}: {e}; tentando de novo', flush=True)
-            time.sleep(10 * (t + 1))
+            time.sleep(20 * (t + 1))
 
 
 def csv_camara(tipo, ano):
@@ -88,7 +88,24 @@ def main():
         em = json.loads(Path(arq).read_text(encoding='utf-8'))
         autores |= {x['autor'] for x in em['recebimentos']}
     autores = sorted(autores)
-    deps, sens = deputados(), senadores()
+    try:
+        sens = senadores()
+    except Exception as e:
+        print(f'   Senado indisponível ({e})', flush=True)
+        sens = {}
+    try:
+        deps = deputados()
+    except Exception as e:
+        print(f'   API de deputados indisponível ({e}); usando os nomes dos arquivos de votos', flush=True)
+        deps = {}
+        for ano in sorted(a.anos, reverse=True):
+            try:
+                for r in csv_camara('votacoesVotos', ano):
+                    deps.setdefault(chave(r['deputado_nome']), {'id': int(r['deputado_id']), 'nome': r['deputado_nome'],
+                                                                'partido': r['deputado_siglaPartido'], 'uf': r['deputado_siglaUf']})
+                break
+            except Exception as e2:
+                print(f'   votos de {ano} indisponíveis ({e2})', flush=True)
     ident = {}
     for au in autores:
         k = chave(au)
@@ -132,9 +149,13 @@ def main():
                     'proposicao': resumir_proposicao(objetos.get(x[1])),
                 } for x in vs[:ULTIMOS]]
             res[au] = item
+        arq = out_dir / f'{ano}.json'
+        if not nominais and arq.exists():
+            print(f'{ano}: sem votações novas; mantido o arquivo anterior', flush=True)
+            continue
         d = {'versao': 1, 'ano': ano, 'fonte': FONTE, 'baixadoEm': date.today().isoformat(),
              'votacoesPlenario': len(nominais), 'parlamentares': res}
-        (out_dir / f'{ano}.json').write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+        arq.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
         print(f'{ano}: {len(nominais)} votações nominais no Plenário; '
               + '; '.join(f"{x['nome']} {x.get('votou', '—')}" for x in res.values() if x['cargo'] == 'deputado'), flush=True)
 
