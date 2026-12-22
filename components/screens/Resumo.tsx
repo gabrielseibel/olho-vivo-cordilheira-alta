@@ -7,6 +7,7 @@ import { brl, brlCurto, dataLonga, diaMes, int, maiuscula, MESES_CURTOS, nomeMes
 import { CATEGORIAS } from '../labels';
 import { useNav } from '../nav';
 import { Barra, Cartao, cx, IconeCategoria, Titulo } from '../ui';
+import { SecaoContas } from './Contas';
 import { SecaoReceitas } from './Receitas';
 
 function Destaque() {
@@ -151,6 +152,8 @@ export function TelaResumo() {
           </ul>
         </Cartao>
       </section>
+
+      <SecaoContas />
 
       <Link aba="gastos" params={{ filtro: 'sem-licitacao' }} className="block rounded-2xl border border-[#F5D58A] bg-atencao-fundo p-4 active:brightness-95">
         <p className="text-[14px] font-semibold text-[#7A3E06]">Compras sem licitação</p>
