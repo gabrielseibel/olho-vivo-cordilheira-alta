@@ -92,46 +92,6 @@
    "partido": "PP",
    "uf": "SC"
   },
-  "FILIPE BARROS": {
-   "cargo": "deputado",
-   "id": 204411,
-   "nome": "Filipe Barros",
-   "partido": "PL",
-   "uf": "PR",
-   "votou": 278,
-   "ultimos": [
-    {
-     "data": "2025-12-17",
-     "voto": "Não",
-     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
-     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
-    },
-    {
-     "data": "2025-12-17",
-     "voto": "Obstrução",
-     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
-     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
-    },
-    {
-     "data": "2025-12-16",
-     "voto": "Não",
-     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
-     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
-    },
-    {
-     "data": "2025-12-16",
-     "voto": "Sim",
-     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
-     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
-    },
-    {
-     "data": "2025-12-16",
-     "voto": "Sim",
-     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
-     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
-    }
-   ]
-  },
   "GEOVANIA DE SA": {
    "cargo": "deputado",
    "id": 178966,
