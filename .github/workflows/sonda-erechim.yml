@@ -1,12 +1,19 @@
 name: Sonda (Erechim)
 on:
   push:
-    paths: [scripts/sonda_erechim.py, .github/workflows/sonda-erechim.yml]
+    paths: [scripts/erechim_config.ts.txt, .github/workflows/sonda-erechim.yml]
 jobs:
-  sonda:
+  coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-      - run: echo | openssl s_client -connect www.erechim.rs.gov.br:8181 -servername www.erechim.rs.gov.br 2>/dev/null | grep -E "Verify return|depth|s:|i:" | head -8 || true
-      - run: python3 -u scripts/sonda_erechim.py
+      - run: |
+          cp scripts/erechim_config.ts.txt ingest/config.ts
+          rm -rf ingest/cache/receitas ingest/cache/contas ingest/cache/emendas ingest/cache/camara ingest/cache/siope
+          python3 -u scripts/receitas_siconfi.py --anos 2024 2025 2026 || true
+          python3 -u scripts/contas_siconfi.py --anos 2024 2025 2026 || true
+          python3 -u scripts/emendas_cgu.py || true
+          timeout 1200 python3 -u scripts/camara_votacoes.py --anos 2025 2026 || true
+          timeout 300 python3 -u scripts/siope_fnde.py --anos 2024 2025 2026 || true
+          tar czf - ingest/cache/receitas ingest/cache/contas ingest/cache/emendas ingest/cache/camara ingest/cache/siope | base64 -w0 > b64.txt && echo "INICIO$(cat b64.txt)FIM"
