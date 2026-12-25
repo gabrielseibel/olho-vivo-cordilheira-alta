@@ -1,0 +1,1208 @@
+{
+ "versao": 1,
+ "ano": 2025,
+ "fonte": "Câmara dos Deputados (dados abertos: deputados e votações do Plenário) e Senado Federal (senadores em exercício)",
+ "baixadoEm": "2026-12-25",
+ "votacoesPlenario": 429,
+ "parlamentares": {
+  "AFONSO MOTTA": {
+   "cargo": "deputado",
+   "id": 178835,
+   "nome": "Afonso Motta",
+   "partido": "PDT",
+   "uf": "RS",
+   "votou": 364,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "ALCEU MOREIRA": {
+   "cargo": "deputado",
+   "id": 160559,
+   "nome": "Alceu Moreira",
+   "partido": "MDB",
+   "uf": "RS",
+   "votou": 379,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "ALENCAR SANTANA": {
+   "cargo": "deputado",
+   "id": 204501,
+   "nome": "Alencar Santana",
+   "partido": "PT",
+   "uf": "SP",
+   "votou": 370,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "ALEXANDRE LINDENMEYER": {
+   "cargo": "deputado",
+   "id": 220554,
+   "nome": "Alexandre Lindenmeyer",
+   "partido": "PT",
+   "uf": "RS",
+   "votou": 310,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "ANY ORTIZ": {
+   "cargo": "deputado",
+   "id": 220549,
+   "nome": "Any Ortiz",
+   "partido": "CIDADANIA",
+   "uf": "RS",
+   "votou": 397,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "BIBO NUNES": {
+   "cargo": "deputado",
+   "id": 204388,
+   "nome": "Bibo Nunes",
+   "partido": "PL",
+   "uf": "RS",
+   "votou": 405,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "BOHN GASS": {
+   "cargo": "deputado",
+   "id": 160538,
+   "nome": "Bohn Gass",
+   "partido": "PT",
+   "uf": "RS",
+   "votou": 382,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "CARLOS GOMES": {
+   "cargo": "deputado",
+   "id": 178962,
+   "nome": "Carlos Gomes",
+   "partido": "REPUBLICANOS",
+   "uf": "RS",
+   "votou": 6,
+   "ultimos": [
+    {
+     "data": "2025-11-12",
+     "voto": "Não",
+     "votacao": "Rejeitada a Emenda de Plenário nº 6. Sim: 148; Não: 215; Total: 363.",
+     "proposicao": "REQ 3612/2023: Requer urgência para o Projeto de Lei Complementar nº 18/2021, que Inclui o inciso XIII ao art. 3º e altera o inciso VIII do art. 4º, ambos da Lei Complementar nº 141, de 13 de janeiro de 2012, para permitir que os…"
+    },
+    {
+     "data": "2025-11-12",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 18, de 2021, adotada pelo relator da Comissão de Saúde, ressalvado o destaque. Sim: 348; Não: 100; Abstenção: 1; Total: 449.",
+     "proposicao": "REQ 3612/2023: Requer urgência para o Projeto de Lei Complementar nº 18/2021, que Inclui o inciso XIII ao art. 3º e altera o inciso VIII do art. 4º, ambos da Lei Complementar nº 141, de 13 de janeiro de 2012, para permitir que os…"
+    },
+    {
+     "data": "2025-11-12",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento de Urgência (Art. 155 do RICD). Sim: 72; Não: 350; Abstenção: 4; Total: 426.",
+     "proposicao": "REQ 3877/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de PL 4527/2025 que “Altera a Lei nº 12.587 de 03 de janeiro de 2012, para prever estudo prévio de impacto do serviço de transporte de passageiros por…"
+    },
+    {
+     "data": "2025-11-12",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 300; Não: 114; Total: 414.",
+     "proposicao": "REQ 4773/2025: Requeremos, nos termos do art. 114, inciso XIV, do Regimento Interno da Câmara dos Deputados, a INCLUSÃO NA ORDEM DO DIA, entre as Matérias sobre a Mesa, do Requerimento de Urgência nº 4.769/2025, Referente ao…"
+    },
+    {
+     "data": "2025-11-12",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 323; Não: 86; Total: 409.",
+     "proposicao": ""
+    }
+   ]
+  },
+  "CARLOS ZARATTINI": {
+   "cargo": "deputado",
+   "id": 141398,
+   "nome": "Carlos Zarattini",
+   "partido": "PT",
+   "uf": "SP",
+   "votou": 384,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "CELIA XAKRIABA": {
+   "cargo": "deputado",
+   "id": 206018,
+   "nome": "Célia Xakriabá",
+   "partido": "PSOL",
+   "uf": "MG",
+   "votou": 328,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "COVATTI FILHO": {
+   "cargo": "deputado",
+   "id": 178963,
+   "nome": "Covatti Filho",
+   "partido": "PP",
+   "uf": "RS",
+   "votou": 321,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Suprimido o texto. Sim: 15; Não: 334; Total: 349.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "DAIANA SANTOS": {
+   "cargo": "deputado",
+   "id": 220555,
+   "nome": "Daiana Santos",
+   "partido": "PCdoB",
+   "uf": "RS",
+   "votou": 325,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "DANRLEI DE DEUS HINTERHOLZ": {
+   "cargo": "deputado",
+   "id": 160552,
+   "nome": "Danrlei de Deus Hinterholz",
+   "partido": "PSD",
+   "uf": "RS",
+   "votou": 302,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Suprimido o texto. Sim: 15; Não: 334; Total: 349.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "DENISE PESSOA": {
+   "cargo": "deputado",
+   "id": 220553,
+   "nome": "Denise Pessôa",
+   "partido": "PT",
+   "uf": "RS",
+   "votou": 390,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "FABIANO CONTARATO": {
+   "cargo": "senador",
+   "id": "5953",
+   "nome": "Fabiano Contarato",
+   "partido": "PT",
+   "uf": "ES"
+  },
+  "GIOVANI CHERINI": {
+   "cargo": "deputado",
+   "id": 160673,
+   "nome": "Giovani Cherini",
+   "partido": "PL",
+   "uf": "RS",
+   "votou": 367,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Obstrução",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Obstrução",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "HEITOR SCHUCH": {
+   "cargo": "deputado",
+   "id": 178964,
+   "nome": "Heitor Schuch",
+   "partido": "PSB",
+   "uf": "RS",
+   "votou": 223,
+   "ultimos": [
+    {
+     "data": "2025-12-11",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Parecer da Comissão de Constituição e Justiça e de Cidadania à Representação nº 2, de 2025, que conclui pela procedência da representação e pela perda do mandato da Dep. Carla Zambelli. Sim: 227; Não: 170; Abstenção: 10; Total: ",
+     "proposicao": "RPD 1/: Requerimento de Retirada de Matéria da Pauta - REP 2/2025"
+    },
+    {
+     "data": "2025-12-10",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 151; Não: 236; Abstenção: 3; Total: 390.",
+     "proposicao": "RPD 1/: Requerimento de Retirada de Matéria da Pauta - REP 2/2025"
+    },
+    {
+     "data": "2025-12-10",
+     "voto": "Sim",
+     "votacao": "Aprovada a Emenda de Plenário nº 1. Sim: 318; Não: 141; Abstenção: 3; Total: 462.",
+     "proposicao": "EMP 1/: Emenda - Suspensão 6 meses"
+    },
+    {
+     "data": "2025-12-10",
+     "voto": "Sim",
+     "votacao": "Aprovada a Preferência. Sim: 226; Não: 220; Abstenção: 3; Total: 449.",
+     "proposicao": "EMP 1/: Emenda - Suspensão 6 meses"
+    },
+    {
+     "data": "2025-12-10",
+     "voto": "Não",
+     "votacao": "Aprovado o Requerimento. Sim: 242; Não: 181; Abstenção: 1; Total: 424.",
+     "proposicao": "EMP 1/: Emenda - Suspensão 6 meses"
+    }
+   ]
+  },
+  "HELDER SALOMAO": {
+   "cargo": "deputado",
+   "id": 178873,
+   "nome": "Helder Salomão",
+   "partido": "PT",
+   "uf": "ES",
+   "votou": 385,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "LUCAS REDECKER": {
+   "cargo": "deputado",
+   "id": 204404,
+   "nome": "Lucas Redecker",
+   "partido": "PSDB",
+   "uf": "RS",
+   "votou": 405,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "LUIS CARLOS HEINZE": {
+   "cargo": "senador",
+   "id": "1186",
+   "nome": "Luis Carlos Heinze",
+   "partido": "PP",
+   "uf": "RS"
+  },
+  "LUIZ CARLOS BUSATO": {
+   "cargo": "deputado",
+   "id": 141485,
+   "nome": "Luiz Carlos Busato",
+   "partido": "UNIÃO",
+   "uf": "RS",
+   "votou": 381,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "MARCEL VAN HATTEM": {
+   "cargo": "deputado",
+   "id": 156190,
+   "nome": "Marcel van Hattem",
+   "partido": "NOVO",
+   "uf": "RS",
+   "votou": 423,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Obstrução",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "MARCIO BIOLCHI": {
+   "cargo": "deputado",
+   "id": 179001,
+   "nome": "Márcio Biolchi",
+   "partido": "MDB",
+   "uf": "RS",
+   "votou": 282,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "MARCON": {
+   "cargo": "deputado",
+   "id": 160535,
+   "nome": "Marcon",
+   "partido": "PT",
+   "uf": "RS",
+   "votou": 389,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "MARIA DO ROSARIO": {
+   "cargo": "deputado",
+   "id": 74398,
+   "nome": "Maria do Rosário",
+   "partido": "PT",
+   "uf": "RS",
+   "votou": 335,
+   "ultimos": [
+    {
+     "data": "2025-12-11",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Parecer da Comissão de Constituição e Justiça e de Cidadania à Representação nº 2, de 2025, que conclui pela procedência da representação e pela perda do mandato da Dep. Carla Zambelli. Sim: 227; Não: 170; Abstenção: 10; Total: ",
+     "proposicao": "RPD 1/: Requerimento de Retirada de Matéria da Pauta - REP 2/2025"
+    },
+    {
+     "data": "2025-12-10",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 151; Não: 236; Abstenção: 3; Total: 390.",
+     "proposicao": "RPD 1/: Requerimento de Retirada de Matéria da Pauta - REP 2/2025"
+    },
+    {
+     "data": "2025-12-10",
+     "voto": "Sim",
+     "votacao": "Aprovada a Emenda de Plenário nº 1. Sim: 318; Não: 141; Abstenção: 3; Total: 462.",
+     "proposicao": "EMP 1/: Emenda - Suspensão 6 meses"
+    },
+    {
+     "data": "2025-12-10",
+     "voto": "Sim",
+     "votacao": "Aprovada a Preferência. Sim: 226; Não: 220; Abstenção: 3; Total: 449.",
+     "proposicao": "EMP 1/: Emenda - Suspensão 6 meses"
+    },
+    {
+     "data": "2025-12-10",
+     "voto": "Não",
+     "votacao": "Aprovado o Requerimento. Sim: 242; Não: 181; Abstenção: 1; Total: 424.",
+     "proposicao": "EMP 1/: Emenda - Suspensão 6 meses"
+    }
+   ]
+  },
+  "NILTO TATTO": {
+   "cargo": "deputado",
+   "id": 178986,
+   "nome": "Nilto Tatto",
+   "partido": "PT",
+   "uf": "SP",
+   "votou": 397,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "OSMAR TERRA": {
+   "cargo": "deputado",
+   "id": 73692,
+   "nome": "Osmar Terra",
+   "partido": "MDB",
+   "uf": "RS",
+   "votou": 356,
+   "ultimos": [
+    {
+     "data": "2025-12-16",
+     "voto": "Obstrução",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Suprimido o texto. Sim: 15; Não: 334; Total: 349.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "PAULO PAIM": {
+   "cargo": "senador",
+   "id": "825",
+   "nome": "Paulo Paim",
+   "partido": "PT",
+   "uf": "RS"
+  },
+  "PAULO PIMENTA": {
+   "cargo": "deputado",
+   "id": 74400,
+   "nome": "Paulo Pimenta",
+   "partido": "PT",
+   "uf": "RS",
+   "votou": 389,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "PAULO TEIXEIRA": {
+   "cargo": "deputado",
+   "id": 141488,
+   "nome": "Paulo Teixeira",
+   "partido": "PT",
+   "uf": "SP",
+   "votou": 0,
+   "ultimos": []
+  },
+  "REGINETE BISPO": {
+   "cargo": "deputado",
+   "id": 221378,
+   "nome": "Reginete Bispo",
+   "partido": "PT",
+   "uf": "RS",
+   "votou": 0,
+   "ultimos": []
+  },
+  "SANDERSON": {
+   "cargo": "deputado",
+   "id": 204416,
+   "nome": "Sanderson",
+   "partido": "PL",
+   "uf": "RS",
+   "votou": 393,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Obstrução",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "ZECA DIRCEU": {
+   "cargo": "deputado",
+   "id": 160592,
+   "nome": "Zeca Dirceu",
+   "partido": "PT",
+   "uf": "PR",
+   "votou": 365,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Mantido o texto. Sim: 286; Não: 116; Total: 402.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-17",
+     "voto": "Sim",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  },
+  "ZUCCO": {
+   "cargo": "deputado",
+   "id": 220552,
+   "nome": "Zucco",
+   "partido": "REPUBLICANOS",
+   "uf": "RS",
+   "votou": 414,
+   "ultimos": [
+    {
+     "data": "2025-12-17",
+     "voto": "Não",
+     "votacao": "Aprovada a Subemenda Substitutiva Global ao Projeto de Lei Complementar nº 128, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvado o destaque. Sim: 310; Não: 85; Abstenção: 1; Total: 396.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Não",
+     "votacao": "Aprovado o Requerimento. Sim: 276; Não: 67; Total: 343.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Rejeitado o Requerimento. Sim: 114; Não: 319; Abstenção: 2; Total: 435.",
+     "proposicao": "REQ 2529/2025: Requer, nos termos do art. 155 do RICD, urgência para o Projeto de Lei Complementar nº 128/2025, para reduzir os benefícios federais de natureza tributária, financeira e creditícia em, no mínimo, 10% (dez por cento)."
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Aprovadas as Emendas de Redação nºs 1, 2 e 4. Sim: 408; Não: 3; Abstenção: 1; Total: 412.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    },
+    {
+     "data": "2025-12-16",
+     "voto": "Sim",
+     "votacao": "Suprimido o texto. Sim: 221; Não: 242; Abstenção: 2; Total: 465.",
+     "proposicao": "REQ 2262/2024: Requeiro, nos termos do art. 142 do Regimento Interno, a apensação do PLP nº 108, de 2024, que “Institui o Comitê Gestor do Imposto sobre Bens e Serviços - CG-IBS, dispõe sobre o processo administrativo tributário…"
+    }
+   ]
+  }
+ }
+}
