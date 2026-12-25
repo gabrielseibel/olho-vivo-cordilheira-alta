@@ -79,3 +79,4 @@ export const REGRAS = {
   concentracao: { minPct: 60, minValor: 100000 },
   semLicitacaoAltoValor: { usarLimiteCompras: true },
 };
+# Fri Dec 25 13:07:31 -03 2026
