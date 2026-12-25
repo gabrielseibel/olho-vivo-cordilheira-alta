@@ -1,7 +1,7 @@
 name: Sonda (Erechim)
 on:
   push:
-    paths: [scripts/erechim_config.ts.txt, .github/workflows/sonda-erechim.yml]
+    paths: [scripts/erechim_config.ts.txt, scripts/emendas_cgu.py, .github/workflows/sonda-erechim.yml]
 permissions:
   contents: write
 jobs:
@@ -19,5 +19,5 @@ jobs:
           timeout 1200 python3 -u scripts/camara_votacoes.py --anos 2025 2026 || true
           timeout 300 python3 -u scripts/siope_fnde.py --anos 2024 2025 2026 || true
           mkdir -p /tmp/out && cp -r ingest/cache/receitas ingest/cache/contas ingest/cache/emendas ingest/cache/camara ingest/cache/siope /tmp/out/
-          git config user.name "olho-vivo-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan tmp-erechim && git rm -rq . && cp -r /tmp/out/* . && git add -A && git commit -qm "dados federais de Erechim (temporário)" && git push -f origin tmp-erechim
+          cd /tmp/out && git init -q -b tmp-erechim && git config user.name "olho-vivo-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "dados federais de Erechim (temporário)" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tmp-erechim
